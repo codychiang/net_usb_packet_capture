@@ -72,5 +72,8 @@ pack.bat --build            以預設選項直接打包，不開視窗
 | `app/session.py`、`app/analysis.py` | 封包儲存、檢視與統計 |
 | `app/drivers.py` | 驅動與套件管理 |
 | `web/` | 使用者介面 |
+| `md/` | 專案文件與原始碼快照，可用來還原整個程式，見 [md/README.md](md/README.md) |
+
+修改程式後請執行 `python tools/md_snapshot.py export` 更新快照。
 
 Npcap 與 USBPcap 為第三方軟體，不隨本專案散布，使用時請遵守各自授權。

@@ -73,7 +73,8 @@ class TestServer(unittest.TestCase):
         self.call("capture/start", {"interfaces": ["demo:mixed"], "options": {"record": True}})
         self.fails(400, "capture/start", {"interfaces": ["demo:mixed"]})
         t = time.time()
-        while self.call("bootstrap")["status"]["count"] < 250 and time.time() - t < 40:
+        # demo traffic is random: also wait for the USB serial endpoint that is followed below
+        while (self.call("bootstrap")["status"]["count"] < 250 or not self.call("follow?kind=usb&id=1.5.2")["chunks"]) and time.time() - t < 40:
             time.sleep(.2)
         st = self.call("capture/stop", {})
         self.assertFalse(st["running"])
